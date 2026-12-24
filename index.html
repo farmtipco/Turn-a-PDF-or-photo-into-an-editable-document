@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Paperflip — PDF or photo to Word</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="apps/web/style.css">
+  <script defer src="apps/web/converter.js"></script>
+  <script defer src="apps/web/sample.js"></script>
+  <script defer src="apps/web/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="39" height="42" viewBox="0 0 39 42" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="2.3" stroke-linejoin="round">
+          <rect width="24" height="30" x="5" y="7" rx="4" fill="#ffda55" transform="rotate(-14 17 22)"/>
+          <path fill="white" d="M16 3h11l9 9v19a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z"/>
+          <path fill="#ffda55" d="M27 3v9h9"/>
+          <path stroke-linecap="round" d="M18 18h12m-12 6h8"/>
+        </g>
+      </svg>Paperflip
+    </div>
+    <nav>
+      <button data-modal="guide">How it works</button>
+      <button data-modal="privacy">Privacy</button>
+      <a href="https://github.com/farmtipco/Turn-a-PDF-or-photo-into-an-editable-document" aria-label="GitHub repository" target="_blank" rel="noopener">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8A11.5 11.5 0 0 0 8.36 23.2c.58.1.79-.25.79-.56v-2.16c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.3 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11.06 11.06 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.64 1.59.24 2.77.12 3.06.74.8 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.26 5.69.42.36.78 1.06.78 2.14v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .8Z"/></svg>
+      </a>
+    </nav>
+  </header>
+  <main>
+    <section id="home">
+      <h1>PDF or photo to <span>Word<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffd243" d="M2 10Q65 -4 178 2L196 5L188 7Q202 8 198 11Q119 7 7 19L10 15L0 16Z"/></svg></span></h1>
+      <p class="intro">Turn PDFs, scans, and photos into editable Word documents.</p>
+      <div id="drop">
+        <input type="file" id="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" hidden>
+        <img class="art" src="apps/web/files.svg" width="214" height="144" alt="">
+        <h2>Drop your file here</h2>
+        <button class="primary" id="choose">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+          Choose file
+        </button>
+        <p class="formats">PDF, JPG, PNG <b>·</b> Up to 20 MB</p>
+      </div>
+      <div class="under">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Files stay on your device</span>
+        <button id="sample"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 12h8m-8 4h5"/></svg>Try a sample PDF</button>
+      </div>
+    </section>
+    <section id="busy" hidden>
+      <h2 id="status" role="status">Reading document…</h2>
+      <progress></progress>
+      <button id="cancel">Cancel</button>
+    </section>
+    <section id="review" hidden>
+      <div class="bar">
+        <button id="back">← Start over</button>
+        <strong id="filename"></strong>
+        <button class="primary" id="save">Download DOCX ↓</button>
+      </div>
+      <p id="hint">Click the text to make corrections before downloading. Word may reflow the layout.</p>
+      <div class="columns">
+        <section><h2>Original</h2><div class="pane"><img id="source" alt="Original page"></div></section>
+        <section><h2>Editable text</h2><div class="pane"><div id="editor" role="textbox" aria-label="Editable text" aria-multiline="true" contenteditable="plaintext-only"></div></div></section>
+      </div>
+      <div id="pages">
+        <button id="prev" aria-label="Previous page">←</button>
+        <span id="counter"></span>
+        <button id="next" aria-label="Next page">→</button>
+      </div>
+    </section>
+    <p id="error" role="alert" hidden></p>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">How it works</h2>
+    <ol>
+      <li><strong>Choose one file.</strong> Use a PDF of up to 10 pages, or a clear, upright JPG or PNG. The size limit is 20 MB.</li>
+      <li><strong>Check the text.</strong> We read selectable PDF text directly. For photos and pages without text, we use English text recognition. Edit any mistakes alongside the original.</li>
+      <li><strong>Download your Word file.</strong> The DOCX includes editable text and basic formatting. Images, columns, tables and text embedded in images on mixed pages may be missing.</li>
+    </ol>
+    <form method="dialog"><button class="primary">Got it</button></form>
+  </dialog>
+  <dialog id="privacy" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">Your files stay on your device</h2>
+    <p>Paperflip reads the document and creates your Word file in this tab. We don’t upload or save your file on a server.</p>
+    <p>An internet connection is needed to load conversion tools and language data from jsDelivr. Your browser may cache those tools. Start over or close the tab to clear your work. Downloads stay on your device.</p>
+    <form method="dialog"><button class="primary">Got it</button></form>
+  </dialog>
+</body>
+</html>
