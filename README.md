@@ -10,7 +10,7 @@ Use Python 3.11 or 3.12. From the repository root on macOS or Linux:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[test]'
-python -m pytest
+python -m unittest discover -s tests/integration
 python -m document_engine convert --input sample.pdf --output result.docx
 ```
 
